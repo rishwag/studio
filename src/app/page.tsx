@@ -27,11 +27,18 @@ export default function Home() {
     letter: 'All',
   });
   const [isGenerating, startTransition] = useTransition();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const origins = useMemo(() => ['All', 'Any', ...Array.from(new Set(babyNames.map(n => n.origin)))], []);
   const alphabet = useMemo(() => ['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')], []);
   
   const getFallbackName = useCallback(() => {
+    if (!isMounted) return null;
+
     let filtered = babyNames;
 
     if (filters.gender !== 'All') {
@@ -51,34 +58,41 @@ export default function Home() {
       return availableNames[randomIndex];
     }
     
-    // If no names match filters, try again from the full list but filtered by letter if specified
     if (filters.letter !== 'All') {
-        const letterFiltered = babyNames.filter(n => n.name.startsWith(filters.letter));
+        const letterFiltered = babyNames.filter(n => n.name.startsWith(filters.letter) && !dislikedNames.includes(n.name));
         if (letterFiltered.length > 0) {
             const randomIndex = Math.floor(Math.random() * letterFiltered.length);
             return letterFiltered[randomIndex];
         }
     }
 
-    // If still no names, return a random one from the full list
+    const availableFallbacks = babyNames.filter(n => !dislikedNames.includes(n.name));
+    if (availableFallbacks.length > 0) {
+        const fallbackIndex = Math.floor(Math.random() * availableFallbacks.length);
+        return availableFallbacks[fallbackIndex];
+    }
+
+    // If all names are disliked, return a random one
     const fallbackIndex = Math.floor(Math.random() * babyNames.length);
     return babyNames[fallbackIndex];
-  }, [filters, dislikedNames]);
+  }, [filters, dislikedNames, isMounted]);
 
 
-  const getNewName = useCallback(() => {
+  const getNewName = useCallback((isFilterChange = false) => {
     startTransition(async () => {
       try {
         const result = await generateName({
           gender: filters.gender,
           origin: filters.origin,
           startsWith: filters.letter,
-          dislikedNames: dislikedNames,
+          dislikedNames: isFilterChange ? [] : dislikedNames,
         });
 
         if (result && result.name) {
           setCurrentName(result);
-          setDislikedNames(prev => [...prev, result.name]);
+          if (!isFilterChange) {
+            setDislikedNames(prev => [...prev, result.name]);
+          }
         } else {
           throw new Error("AI did not return a valid name.");
         }
@@ -86,24 +100,28 @@ export default function Home() {
         console.error("Failed to generate name, using fallback:", error);
         const fallbackName = getFallbackName();
         setCurrentName(fallbackName);
-        if (fallbackName) {
+        if (fallbackName && !isFilterChange) {
             setDislikedNames(prev => [...prev, fallbackName.name]);
         }
       }
     });
   }, [filters, dislikedNames, getFallbackName]);
   
-  // This effect runs when the component mounts for the first time.
+  // Initial load
   useEffect(() => {
-    getNewName();
+    if(isMounted) {
+      getNewName();
+    }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [isMounted]);
 
   // This effect runs whenever the filters change.
   useEffect(() => {
-    getNewName();
+    if (isMounted) {
+      getNewName(true);
+    }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filters]);
+  }, [filters, isMounted]);
 
 
   useEffect(() => {
@@ -116,7 +134,7 @@ export default function Home() {
 
   const handleFilterChange = (newFilters: Filters) => {
     setFilters(newFilters);
-    // Reset disliked names when filters change to get fresh results
+    // When filters change, we can clear the disliked names to get fresh results for the new criteria
     setDislikedNames([]); 
   };
   
