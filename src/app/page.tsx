@@ -12,6 +12,7 @@ import { generateName } from '@/ai/flows/generate-name-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ThemeToggle } from '@/components/theme-toggle';
+import AdBanner from '@/components/ad-banner';
 
 type Filters = {
   gender: 'All' | 'Boy' | 'Girl' | 'Unisex';
@@ -39,8 +40,6 @@ export default function Home() {
   const alphabet = useMemo(() => ['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')], []);
   
   const getFallbackName = useCallback(() => {
-    if (!isMounted) return null;
-
     let filtered = babyNames;
 
     if (filters.gender !== 'All') {
@@ -83,7 +82,7 @@ export default function Home() {
     }
 
     return babyNames[0] || null;
-  }, [filters.gender, filters.origin, filters.letter, dislikedNames, isMounted, lastRandomIndex]);
+  }, [filters.gender, filters.origin, filters.letter, dislikedNames, lastRandomIndex]);
 
 
   const getNewName = useCallback((isFilterChange = false) => {
@@ -106,6 +105,7 @@ export default function Home() {
         }
       } catch (error) {
         console.error("Failed to generate name, using fallback:", error);
+        if (!isMounted) return;
         const fallbackName = getFallbackName();
         setCurrentName(fallbackName);
         if (fallbackName && !isFilterChange) {
@@ -113,7 +113,7 @@ export default function Home() {
         }
       }
     });
-  }, [filters.gender, filters.origin, filters.letter, dislikedNames, getFallbackName]);
+  }, [filters.gender, filters.origin, filters.letter, dislikedNames, getFallbackName, isMounted]);
   
   useEffect(() => {
     if(isMounted) {
@@ -189,7 +189,7 @@ export default function Home() {
           <ThemeToggle />
         </div>
 
-        <div id="container-915e75d313ada4b166ff17273c67d3d3" className="flex justify-center my-4"></div>
+        <AdBanner />
       </main>
 
       <Button
