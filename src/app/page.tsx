@@ -29,6 +29,7 @@ export default function Home() {
   });
   const [isGenerating, startTransition] = useTransition();
   const [isMounted, setIsMounted] = useState(false);
+  const [lastRandomIndex, setLastRandomIndex] = useState(-1);
 
   useEffect(() => {
     setIsMounted(true);
@@ -52,31 +53,38 @@ export default function Home() {
       filtered = filtered.filter(n => n.name.startsWith(filters.letter));
     }
 
-    const availableNames = filtered.filter(n => !dislikedNames.includes(n.name));
+    let availableNames = filtered.filter(n => !dislikedNames.includes(n.name));
+    
+    if (availableNames.length === 0) {
+      // If no names match the criteria (or all have been disliked), broaden the search
+      if (filters.letter !== 'All') {
+        availableNames = babyNames.filter(n => n.name.startsWith(filters.letter) && !dislikedNames.includes(n.name));
+      }
+    }
+    
+    if (availableNames.length === 0) {
+        // If still no names, use any name not disliked
+        availableNames = babyNames.filter(n => !dislikedNames.includes(n.name));
+    }
+    
+    if (availableNames.length === 0) {
+        // If all names have been disliked, just use any name
+        availableNames = babyNames;
+    }
     
     if (availableNames.length > 0) {
-      const randomIndex = Math.floor(Math.random() * availableNames.length);
+      let randomIndex = lastRandomIndex;
+      // Ensure we don't get the same name twice in a row from the fallback
+      while(randomIndex === lastRandomIndex) {
+        randomIndex = Math.floor(Math.random() * availableNames.length);
+      }
+      setLastRandomIndex(randomIndex);
       return availableNames[randomIndex];
     }
-    
-    if (filters.letter !== 'All') {
-        const letterFiltered = babyNames.filter(n => n.name.startsWith(filters.letter) && !dislikedNames.includes(n.name));
-        if (letterFiltered.length > 0) {
-            const randomIndex = Math.floor(Math.random() * letterFiltered.length);
-            return letterFiltered[randomIndex];
-        }
-    }
 
-    const availableFallbacks = babyNames.filter(n => !dislikedNames.includes(n.name));
-    if (availableFallbacks.length > 0) {
-        const fallbackIndex = Math.floor(Math.random() * availableFallbacks.length);
-        return availableFallbacks[fallbackIndex];
-    }
-
-    // If all names are disliked, return a random one
-    const fallbackIndex = Math.floor(Math.random() * babyNames.length);
-    return babyNames[fallbackIndex];
-  }, [filters, dislikedNames, isMounted]);
+    // Should be unreachable
+    return babyNames[0];
+  }, [filters, dislikedNames, isMounted, lastRandomIndex]);
 
 
   const getNewName = useCallback((isFilterChange = false) => {
@@ -122,7 +130,7 @@ export default function Home() {
       getNewName(true);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filters, isMounted]);
+  }, [filters, isMounted, getNewName]);
 
 
   useEffect(() => {
@@ -180,11 +188,13 @@ export default function Home() {
               </div>
             )}
         </div>
-
-        <div id="container-915e75d313ada4b166ff17273c67d3d3" className="mt-8"></div>
-        <div className="mt-8">
-          <ThemeToggle />
+        
+        <div className="mb-8">
+            <ThemeToggle />
         </div>
+
+        <div id="container-915e75d313ada4b166ff17273c67d3d3"></div>
+
       </main>
 
       <Button
