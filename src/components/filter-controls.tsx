@@ -23,12 +23,26 @@ type FilterControlsProps = {
 };
 
 export default function FilterControls({ filters, onFilterChange, origins, alphabet }: FilterControlsProps) {
+
+  const handleGenderChange = (value: 'All' | 'Boy' | 'Girl' | 'Unisex') => {
+    onFilterChange({ ...filters, gender: value });
+  };
+
+  const handleOriginChange = (value: string) => {
+    onFilterChange({ ...filters, origin: value });
+  };
+
+  const handleLetterChange = (letter: string) => {
+    onFilterChange({ ...filters, letter });
+  };
+
+
   return (
     <div className="w-full max-w-4xl mx-auto flex flex-col gap-4 p-4 rounded-lg bg-card shadow-sm border">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Select
           value={filters.gender}
-          onValueChange={(value: 'All' | 'Boy' | 'Girl' | 'Unisex') => onFilterChange({ ...filters, gender: value })}
+          onValueChange={handleGenderChange}
         >
           <SelectTrigger>
             <SelectValue placeholder="Select Gender" />
@@ -43,14 +57,16 @@ export default function FilterControls({ filters, onFilterChange, origins, alpha
 
         <Select
           value={filters.origin}
-          onValueChange={(value) => onFilterChange({ ...filters, origin: value })}
+          onValueChange={handleOriginChange}
         >
           <SelectTrigger>
             <SelectValue placeholder="Select Origin" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="max-h-60">
             {origins.map(origin => (
-              <SelectItem key={origin} value={origin}>{origin}</SelectItem>
+              <SelectItem key={origin} value={origin}>
+                {origin === 'Any' ? 'Any (AI Generated)' : origin}
+              </SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -62,7 +78,7 @@ export default function FilterControls({ filters, onFilterChange, origins, alpha
             variant={filters.letter === letter ? "default" : "outline"}
             size="sm"
             className="w-8 h-8 p-0 text-xs"
-            onClick={() => onFilterChange({ ...filters, letter })}
+            onClick={() => handleLetterChange(letter)}
           >
             {letter === 'All' ? 'All' : letter}
           </Button>
