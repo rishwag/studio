@@ -39,6 +39,7 @@ export default function Home() {
   const alphabet = useMemo(() => ['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')], []);
   
   const getFallbackName = useCallback(() => {
+    // This function can only run on the client after mounting to avoid hydration mismatch
     if (!isMounted) return null;
 
     let filtered = babyNames;
@@ -55,34 +56,35 @@ export default function Home() {
 
     let availableNames = filtered.filter(n => !dislikedNames.includes(n.name));
     
-    if (availableNames.length === 0) {
-      // If no names match the criteria (or all have been disliked), broaden the search
-      if (filters.letter !== 'All') {
-        availableNames = babyNames.filter(n => n.name.startsWith(filters.letter) && !dislikedNames.includes(n.name));
-      }
+    // Broaden search if no names match
+    if (availableNames.length === 0 && filters.letter !== 'All') {
+      availableNames = babyNames.filter(n => n.name.startsWith(filters.letter) && !dislikedNames.includes(n.name));
     }
     
     if (availableNames.length === 0) {
-        // If still no names, use any name not disliked
         availableNames = babyNames.filter(n => !dislikedNames.includes(n.name));
     }
     
     if (availableNames.length === 0) {
-        // If all names have been disliked, just use any name
         availableNames = babyNames;
     }
     
     if (availableNames.length > 0) {
-      let randomIndex = lastRandomIndex;
-      // Ensure we don't get the same name twice in a row from the fallback
-      while(randomIndex === lastRandomIndex) {
-        randomIndex = Math.floor(Math.random() * availableNames.length);
+      let randomIndex = -1;
+      // Ensure we get a new random index if possible
+      if (availableNames.length > 1) {
+        do {
+          randomIndex = Math.floor(Math.random() * availableNames.length);
+        } while (randomIndex === lastRandomIndex);
+      } else {
+        randomIndex = 0;
       }
+      
       setLastRandomIndex(randomIndex);
       return availableNames[randomIndex];
     }
 
-    // Should be unreachable
+    // Should be unreachable if babyNames is not empty
     return babyNames[0];
   }, [filters, dislikedNames, isMounted, lastRandomIndex]);
 
@@ -189,11 +191,11 @@ export default function Home() {
             )}
         </div>
         
-        <div className="mb-8">
+        <div className="mb-4">
             <ThemeToggle />
         </div>
 
-        <div id="container-915e75d313ada4b166ff17273c67d3d3"></div>
+        <div id="container-915e75d313ada4b166ff17273c67d3d3" className="mb-8"></div>
 
       </main>
 
