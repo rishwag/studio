@@ -121,7 +121,7 @@ export default function Home() {
       getNewName(true);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filters, isMounted, getNewName]);
+  }, [filters, isMounted]);
 
 
   useEffect(() => {
@@ -178,17 +178,6 @@ export default function Home() {
                 <p className="text-muted-foreground mt-2">Try adjusting your filters or generating a new name.</p>
               </div>
             )}
-        </div>
-
-        <div className="mt-8">
-            <iframe
-                src="//marathonrunc.com/watch/5497236"
-                width="728"
-                height="90"
-                scrolling="no"
-                frameBorder="0"
-                allowFullScreen
-            ></iframe>
         </div>
 
       </main>
