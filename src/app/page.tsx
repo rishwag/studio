@@ -11,6 +11,7 @@ import { RefreshCw, Wand2 } from 'lucide-react';
 import { generateName } from '@/ai/flows/generate-name-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 type Filters = {
   gender: 'All' | 'Boy' | 'Girl' | 'Unisex';
@@ -181,6 +182,9 @@ export default function Home() {
         </div>
 
         <div id="container-915e75d313ada4b166ff17273c67d3d3" className="mt-8"></div>
+        <div className="mt-8">
+          <ThemeToggle />
+        </div>
       </main>
 
       <Button
