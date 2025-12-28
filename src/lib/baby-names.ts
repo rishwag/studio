@@ -303,7 +303,7 @@ export const babyNames: BabyName[] = [
     { name: 'Arabella', meaning: 'Yielding to prayer', gender: 'Girl', origin: 'Latin' },
     { name: 'Aramis', meaning: 'From Aramits', gender: 'Boy', origin: 'French' },
     { name: 'Archer', meaning: 'Bowman', gender: 'Boy', origin: 'English' },
-    { name: 'Archie', meaning: 'Truly brave', gender: 'Boy', origin: 'German' },
+    { name: 'Archie', meaning: 'Truly brave', gender: 'Boy', 'origin': 'German' },
     { name: 'Ari', meaning: 'Lion', gender: 'Unisex', origin: 'Hebrew' },
     { name: 'Aria', meaning: 'Air, melody', gender: 'Girl', origin: 'Italian' },
     { name: 'Ariana', meaning: 'Most holy', gender: 'Girl', origin: 'Greek' },
@@ -357,4 +357,5 @@ export const babyNames: BabyName[] = [
     { name: 'Brynn', meaning: 'Hill', gender: 'Girl', origin: 'Welsh' },
     { name: 'Byron', meaning: 'At the cattlesheds', gender: 'Boy', origin: 'English' }
 ];
+
 

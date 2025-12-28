@@ -30,6 +30,32 @@ export default function Home() {
 
   const origins = useMemo(() => ['All', 'Any', ...Array.from(new Set(babyNames.map(n => n.origin)))], []);
   const alphabet = useMemo(() => ['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')], []);
+  
+  const getFallbackName = useCallback(() => {
+    let filtered = babyNames;
+
+    if (filters.gender !== 'All') {
+      filtered = filtered.filter(n => n.gender === filters.gender);
+    }
+    if (filters.origin !== 'All' && filters.origin !== 'Any') {
+      filtered = filtered.filter(n => n.origin === filters.origin);
+    }
+    if (filters.letter !== 'All') {
+      filtered = filtered.filter(n => n.name.startsWith(filters.letter));
+    }
+
+    const availableNames = filtered.filter(n => !dislikedNames.includes(n.name));
+    
+    if (availableNames.length > 0) {
+      const randomIndex = Math.floor(Math.random() * availableNames.length);
+      return availableNames[randomIndex];
+    }
+    
+    // If no names match, return a random one from the full list
+    const fallbackIndex = Math.floor(Math.random() * babyNames.length);
+    return babyNames[fallbackIndex];
+  }, [filters, dislikedNames]);
+
 
   const getNewName = useCallback(() => {
     startTransition(async () => {
@@ -40,14 +66,23 @@ export default function Home() {
           startsWith: filters.letter,
           dislikedNames: dislikedNames,
         });
-        setCurrentName(result);
-        setDislikedNames(prev => [...prev, result.name]);
+
+        if (result && result.name) {
+          setCurrentName(result);
+          setDislikedNames(prev => [...prev, result.name]);
+        } else {
+          throw new Error("AI did not return a valid name.");
+        }
       } catch (error) {
-        console.error("Failed to generate name:", error);
-        setCurrentName(null); // Or show an error state
+        console.error("Failed to generate name, using fallback:", error);
+        const fallbackName = getFallbackName();
+        setCurrentName(fallbackName);
+        if (fallbackName) {
+            setDislikedNames(prev => [...prev, fallbackName.name]);
+        }
       }
     });
-  }, [filters, dislikedNames]);
+  }, [filters, dislikedNames, getFallbackName]);
 
   useEffect(() => {
     getNewName();
