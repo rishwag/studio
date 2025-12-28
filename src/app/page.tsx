@@ -11,7 +11,6 @@ import { RefreshCw, Wand2 } from 'lucide-react';
 import { generateName } from '@/ai/flows/generate-name-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { cn } from '@/lib/utils';
 
 type Filters = {
   gender: 'All' | 'Boy' | 'Girl' | 'Unisex';
@@ -110,10 +109,6 @@ export default function Home() {
               </div>
             )}
         </div>
-        
-        <div className="w-full max-w-2xl mx-auto my-8 h-24 flex items-center justify-center border-2 border-dashed rounded-lg bg-card/50 text-muted-foreground">
-          Banner Ad Placeholder
-        </div>
 
       </main>
 
@@ -127,9 +122,6 @@ export default function Home() {
         {isGenerating ? <Wand2 className="h-8 w-8 animate-pulse" /> : <RefreshCw className="h-8 w-8" />}
       </Button>
       
-      <div className="fixed bottom-0 left-0 right-0 h-16 bg-background/80 backdrop-blur-sm flex items-center justify-center border-t text-muted-foreground z-40 md:hidden">
-        Sticky Ad Placeholder
-      </div>
     </div>
   );
 }
