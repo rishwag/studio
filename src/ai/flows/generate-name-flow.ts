@@ -7,7 +7,7 @@ import { babyNames } from '@/lib/baby-names';
 const GenerateNameInputSchema = z.object({
   gender: z.enum(['All', 'Boy', 'Girl', 'Unisex']).default('All'),
   origin: z.string().default('All'),
-  startsWith: z.string().length(1).or(z.string().length(0)).default('All'),
+  startsWith: z.string().default('All'),
   dislikedNames: z.array(z.string()).optional().describe('A list of names to avoid.'),
 });
 
