@@ -105,7 +105,7 @@ export default function Home() {
         }
       }
     });
-  }, [filters, dislikedNames, getFallbackName]);
+  }, [filters.gender, filters.origin, filters.letter, dislikedNames, getFallbackName]);
   
   // Initial load
   useEffect(() => {
@@ -181,7 +181,6 @@ export default function Home() {
         </div>
 
         <div className="mt-8">
-          <div id="container-915e75d313ada4b166ff17273c67d3d3"></div>
         </div>
       </main>
 
