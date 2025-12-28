@@ -33,6 +33,7 @@ export default function RootLayout({
             `,
           }}
         />
+        <script src="https://pl28353854.effectivegatecpm.com/8b/39/f6/8b39f6e49e5e0ca8e235f69bfd6456cf.js"></script>
       </head>
       <body className="font-body antialiased min-h-screen">
         <ThemeProvider

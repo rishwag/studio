@@ -11,7 +11,6 @@ import { RefreshCw, Wand2 } from 'lucide-react';
 import { generateName } from '@/ai/flows/generate-name-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import Script from 'next/script';
 
 type Filters = {
   gender: 'All' | 'Boy' | 'Girl' | 'Unisex';
@@ -182,8 +181,6 @@ export default function Home() {
         </div>
 
         <div className="mt-8">
-          <div id="container-5497236"></div>
-          <Script async={true} data-cfasync="false" src="//pl23315343.highcpmgate.com/5497236/invoke.js" />
         </div>
       </main>
 
