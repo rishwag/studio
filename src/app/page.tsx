@@ -51,7 +51,16 @@ export default function Home() {
       return availableNames[randomIndex];
     }
     
-    // If no names match, return a random one from the full list
+    // If no names match filters, try again from the full list but filtered by letter if specified
+    if (filters.letter !== 'All') {
+        const letterFiltered = babyNames.filter(n => n.name.startsWith(filters.letter));
+        if (letterFiltered.length > 0) {
+            const randomIndex = Math.floor(Math.random() * letterFiltered.length);
+            return letterFiltered[randomIndex];
+        }
+    }
+
+    // If still no names, return a random one from the full list
     const fallbackIndex = Math.floor(Math.random() * babyNames.length);
     return babyNames[fallbackIndex];
   }, [filters, dislikedNames]);
@@ -83,11 +92,19 @@ export default function Home() {
       }
     });
   }, [filters, dislikedNames, getFallbackName]);
-
+  
+  // This effect runs when the component mounts for the first time.
   useEffect(() => {
     getNewName();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // Get initial name on load
+  }, []);
+
+  // This effect runs whenever the filters change.
+  useEffect(() => {
+    getNewName();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filters]);
+
 
   useEffect(() => {
     if (currentName) {

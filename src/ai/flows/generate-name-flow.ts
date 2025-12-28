@@ -39,7 +39,7 @@ const generateNameFlow = ai.defineFlow(
         Criteria:
         - Gender: ${input.gender === 'All' ? 'Any' : input.gender}
         - Origin: ${input.origin === 'All' || input.origin === 'Any' ? 'Any' : input.origin}
-        - Starts with letter: ${input.startsWith === 'All' ? 'Any' : input.startsWith}
+        - IMPORTANT: The name MUST start with the letter: ${input.startsWith === 'All' ? 'Any' : input.startsWith}
 
         Do not generate any of the following names: ${input.dislikedNames?.join(', ') || 'None'}.
         
