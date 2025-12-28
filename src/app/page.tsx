@@ -132,7 +132,7 @@ export default function Home() {
       getNewName(true);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filters, isMounted, getNewName]);
+  }, [filters, isMounted]);
 
 
   useEffect(() => {
