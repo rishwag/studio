@@ -30,6 +30,7 @@ const generateNameFlow = ai.defineFlow(
   async (input) => {
 
     const existingNames = babyNames.map(n => n.name).join(', ');
+    const startsWith = input.startsWith === 'All' ? 'Any' : input.startsWith;
 
     const { output } = await ai.generate({
       prompt: `
@@ -39,7 +40,7 @@ const generateNameFlow = ai.defineFlow(
         Criteria:
         - Gender: ${input.gender === 'All' ? 'Any' : input.gender}
         - Origin: ${input.origin === 'All' || input.origin === 'Any' ? 'Any' : input.origin}
-        - IMPORTANT: The name MUST start with the letter: ${input.startsWith === 'All' ? 'Any' : input.startsWith}
+        - IMPORTANT: The name MUST start with the letter: ${startsWith}
 
         Do not generate any of the following names: ${input.dislikedNames?.join(', ') || 'None'}.
         
