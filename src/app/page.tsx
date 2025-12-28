@@ -39,7 +39,6 @@ export default function Home() {
   const alphabet = useMemo(() => ['All', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')], []);
   
   const getFallbackName = useCallback(() => {
-    // This function can only run on the client after mounting to avoid hydration mismatch
     if (!isMounted) return null;
 
     let filtered = babyNames;
@@ -71,7 +70,6 @@ export default function Home() {
     
     if (availableNames.length > 0) {
       let randomIndex = -1;
-      // Ensure we get a new random index if possible
       if (availableNames.length > 1) {
         do {
           randomIndex = Math.floor(Math.random() * availableNames.length);
@@ -84,9 +82,8 @@ export default function Home() {
       return availableNames[randomIndex];
     }
 
-    // Should be unreachable if babyNames is not empty
-    return babyNames[0];
-  }, [filters, dislikedNames, isMounted, lastRandomIndex]);
+    return babyNames[0] || null;
+  }, [filters.gender, filters.origin, filters.letter, dislikedNames, isMounted, lastRandomIndex]);
 
 
   const getNewName = useCallback((isFilterChange = false) => {
@@ -118,7 +115,6 @@ export default function Home() {
     });
   }, [filters.gender, filters.origin, filters.letter, dislikedNames, getFallbackName]);
   
-  // Initial load
   useEffect(() => {
     if(isMounted) {
       getNewName();
@@ -126,13 +122,12 @@ export default function Home() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMounted]);
 
-  // This effect runs whenever the filters change.
   useEffect(() => {
     if (isMounted) {
       getNewName(true);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filters, isMounted]);
+  }, [filters]);
 
 
   useEffect(() => {
@@ -145,7 +140,6 @@ export default function Home() {
 
   const handleFilterChange = (newFilters: Filters) => {
     setFilters(newFilters);
-    // When filters change, we can clear the disliked names to get fresh results for the new criteria
     setDislikedNames([]); 
   };
   
@@ -192,9 +186,10 @@ export default function Home() {
         </div>
         
         <div className="mb-4">
-            <ThemeToggle />
+          <ThemeToggle />
         </div>
 
+        <div id="container-915e75d313ada4b166ff17273c67d3d3" className="flex justify-center my-4"></div>
       </main>
 
       <Button
