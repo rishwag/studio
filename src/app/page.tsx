@@ -189,11 +189,11 @@ export default function Home() {
             )}
         </div>
         
-        <AdBanner />
-
         <div className="mb-4">
           <ThemeToggle />
         </div>
+        
+        <AdBanner />
         
       </main>
 
