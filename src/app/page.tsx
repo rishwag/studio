@@ -12,6 +12,8 @@ import { generateName } from '@/ai/flows/generate-name-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ThemeToggle } from '@/components/theme-toggle';
+import AdBanner from '@/components/ad-banner';
+
 
 type Filters = {
   gender: 'All' | 'Boy' | 'Girl' | 'Unisex';
@@ -148,6 +150,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      <AdBanner />
       <Header />
       <main className="flex-grow flex flex-col items-center justify-center p-4 md:p-8 text-center">
         <FilterControls

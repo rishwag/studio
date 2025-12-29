@@ -34,26 +34,6 @@ export default function RootLayout({
             `,
           }}
         />
-        <Script
-          id="adsterra-social-bar"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              atOptions = {
-                'key' : '915e75d313ada4b166ff17273c67d3d3',
-                'format' : 'iframe',
-                'height' : 50,
-                'width' : 320,
-                'params' : {}
-              };
-              `,
-          }}
-        />
-        <Script
-          async
-          src="//www.effectivecreativeformat.com/915e75d313ada4b166ff17273c67d3d3/invoke.js"
-          strategy="afterInteractive"
-        ></Script>
       </head>
       <body className="font-body antialiased min-h-screen">
         <ThemeProvider
