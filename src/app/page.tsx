@@ -12,7 +12,6 @@ import { generateName } from '@/ai/flows/generate-name-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ThemeToggle } from '@/components/theme-toggle';
-import AdBanner from '@/components/ad-banner';
 
 type Filters = {
   gender: 'All' | 'Boy' | 'Girl' | 'Unisex';
@@ -191,7 +190,6 @@ export default function Home() {
           <ThemeToggle />
         </div>
         
-        <AdBanner />
       </main>
 
       <Button
