@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ThemeToggle } from '@/components/theme-toggle';
 import AdBanner from '@/components/ad-banner';
+import ChatPanel from '@/components/chat-panel';
 
 type Filters = {
   gender: 'All' | 'Boy' | 'Girl' | 'Unisex';
@@ -176,7 +177,9 @@ export default function Home() {
                 </Card>
               </div>
             ) : currentName ? (
-              <NameCard key={currentName.name} nameData={currentName} />
+              <div className="flex flex-col items-center gap-4">
+                <NameCard key={currentName.name} nameData={currentName} />
+              </div>
             ) : (
               <div className="flex flex-col items-center justify-center h-64 bg-card border rounded-lg shadow-lg p-8">
                 <h2 className="text-2xl font-bold text-card-foreground">No Names Found</h2>
@@ -187,6 +190,10 @@ export default function Home() {
         
         <div className="mb-4">
           <ThemeToggle />
+        </div>
+        
+        <div className="w-full max-w-md my-8">
+            <ChatPanel />
         </div>
 
         <AdBanner />
