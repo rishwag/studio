@@ -63,7 +63,7 @@ export default function ChatPanel() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ScrollArea className="h-[300px] w-full pr-4" ref={scrollAreaRef}>
+        <ScrollArea className="h-[250px] w-full pr-4" ref={scrollAreaRef}>
           <div className="space-y-4">
             {messages.map((message, index) => (
               <div
