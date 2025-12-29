@@ -152,7 +152,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-grow flex flex-col items-center justify-center p-4 md:p-8 text-center">
-        <AdBanner />
+        
         <FilterControls
           filters={filters}
           onFilterChange={handleFilterChange}
@@ -189,6 +189,8 @@ export default function Home() {
             )}
         </div>
         
+        <AdBanner />
+
         <div className="mb-4">
           <ThemeToggle />
         </div>
