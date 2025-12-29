@@ -13,7 +13,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ThemeToggle } from '@/components/theme-toggle';
 import AdBanner from '@/components/ad-banner';
-import ChatPanel from '@/components/chat-panel';
 
 type Filters = {
   gender: 'All' | 'Boy' | 'Girl' | 'Unisex';
@@ -192,10 +191,6 @@ export default function Home() {
           <ThemeToggle />
         </div>
         
-        <div className="w-full max-w-md my-8">
-            <ChatPanel />
-        </div>
-
         <AdBanner />
       </main>
 
