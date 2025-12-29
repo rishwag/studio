@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ThemeToggle } from '@/components/theme-toggle';
 import AdBanner from '@/components/ad-banner';
+import SecondAdBanner from '@/components/second-ad-banner';
 
 
 type Filters = {
@@ -194,6 +195,7 @@ export default function Home() {
         </div>
         
         <AdBanner />
+        <SecondAdBanner />
         
       </main>
 
