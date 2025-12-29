@@ -1,41 +1,26 @@
 "use client";
 
-import Script from "next/script";
-import { useEffect } from "react";
-
-declare global {
-    interface Window {
-        atOptions?: any;
-        atAsyncOptions?: any;
-    }
-}
+import { useEffect, useRef } from "react";
 
 export default function AdBanner() {
+  const adContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    try {
-      if (typeof window !== 'undefined' && window.atAsyncOptions) {
-        (window.atAsyncOptions = window.atAsyncOptions || []).push({
-            'key': '915e75d313ada4b166ff17273c67d3d3',
-            'format': 'js',
-            'async': true,
-            'container': 'container-915e75d313ada4b166ff17273c67d3d3',
-            'params': {}
-        });
-      }
-    } catch (e) {
-      console.error("Ad script error", e);
+    if (adContainerRef.current && adContainerRef.current.children.length === 0) {
+      const script = document.createElement("script");
+      script.async = true;
+      script.setAttribute("data-cfasync", "false");
+      script.src = "https://pl28353965.effectivegatecpm.com/915e75d313ada4b166ff17273c67d3d3/invoke.js";
+      
+      const adContainer = document.createElement('div');
+      adContainer.id = "container-915e75d313ada4b166ff17273c67d3d3";
+
+      adContainerRef.current.appendChild(script);
+      adContainerRef.current.appendChild(adContainer);
     }
   }, []);
 
   return (
-    <>
-      <Script
-        id="ad-script-loader"
-        strategy="afterInteractive"
-        src="https://www.effectivecreativeformat.com/915e75d313ada4b166ff17273c67d3d3/invoke.js"
-      />
-      <div id="container-915e75d313ada4b166ff17273c67d3d3" className="flex justify-center my-4"></div>
-    </>
+    <div ref={adContainerRef} className="flex justify-center my-4"></div>
   );
 }
