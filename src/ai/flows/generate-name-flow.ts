@@ -51,7 +51,7 @@ const generateNameFlow = ai.defineFlow(
       output: {
         schema: BabyNameSchema,
       },
-      model: 'googleai/gemini-1.5-flash',
+      model: 'gemini-pro',
       config: {
         temperature: 1.0,
       }
